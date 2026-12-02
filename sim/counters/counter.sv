@@ -15,15 +15,17 @@ module counter #(
 /* Local variables and signals */
 
 logic [WIDTH-1:0] value_nxt;
-
+logic overflow_nxt;
 
 /* Module internal logic */
 
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         value <= '0;
+        overflow <= '0;
     end else begin
         value <= value_nxt;
+        overflow <= overflow_nxt;
     end
 end
 
@@ -33,10 +35,10 @@ always_comb begin
     if (enabled) begin
         if (value_nxt < MAX_COUNT) begin
             value_nxt = value + 1;
-            overflow = 0;
+            overflow_nxt = '0;
         end else begin
             value_nxt = '0;
-            overflow = 1;
+            overflow_nxt = '1;
         end
     end
 end
